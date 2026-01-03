@@ -1,0 +1,155 @@
+{% extends 'Consultancy/Head.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available</title>
+    <!-- <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            max-width: 600px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #3498db;
+            color: #fff;
+        }
+
+        select, input[type="date"], input[type="time"] {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"], input[type="reset"] {
+            background-color: #3498db;
+            color: #fff;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        input[type="submit"]:hover, input[type="reset"]:hover {
+            background-color: #2980b9;
+        }
+
+        table.center {
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style> -->
+</head>
+<body>
+    <br>
+    <br>
+    <form action="" method="post">
+        {% csrf_token %}
+        <div>
+            <table border="2" class="center" align="center">
+                <tr>
+                    <td>Doctor</td>
+                    <td>
+                        <select name="sel_doctor" id="sel_doctor">
+                            <option value="">---select----</option>
+                            {% for i in data %}
+                                <option value="{{i.id}}">{{i.doctor_name}}</option>
+                            {% endfor %}
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Date</td>
+                    <td><input type="date" name="txtdate" id="dateInput"></td>
+                </tr>
+                <tr>
+                    <td>From Time</td>
+                    <td><input type="time" name="txttime" id=""></td>
+                </tr>
+                <tr>
+                    <td>To Time</td>
+                    <td><input type="time" name="txtti" id=""></td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center">
+                        <input type="submit" value="save">
+                        <input type="reset" value="cancel">
+                    </td>
+                </tr>
+            </table>
+        </div>
+        
+        <br><br>
+
+        <table border="1" class="center"  align="center" cellpadding="10">
+            <tr>
+                <td>sl.no</td>
+                <td>Doctor</td>
+                <td>Date</td>
+                <td>FromTime</td>
+                <td>ToTime</td>
+                <td>Action</td>
+            </tr>
+            {% for i in adata %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{i.Doctor.doctor_name}}</td>
+                    <td>{{i.available_date}}</td>
+                    <td>{{i.available_formtime}}</td>
+                    <td>{{i.available_totime}}</td>
+                    
+                    <td>
+                        <a href="{% url 'webConsultancy:del_availabledoctor' i.id %}">delete</a>
+                        <a href="{% url 'webConsultancy:Slots' i.id %}">addslot</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+    </form>
+</body>
+</html>
+
+<script>
+    // Get the current date in the "YYYY-MM-DD" format
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = (today.getMonth() + 1).toString().padStart(2, '0'); // Month is zero-based
+    const day = today.getDate().toString().padStart(2, '0');
+    const formattedDate = `${year}-${month}-${day}`;
+    
+    // Set the minimum date for the input field to today
+    document.getElementById('dateInput').min = formattedDate;
+  </script>
+  {% endblock content %}
